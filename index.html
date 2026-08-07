@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Recebimento de Pedidos</title>
+
+    <link rel="stylesheet" href="css/index.css">
+</head>
+
+<body>
+
+    <main class="pagina-inicial">
+
+        <section class="card-inicial">
+
+            <div class="logo">
+                <div class="logo-icone">
+                    ✓
+                </div>
+            </div>
+
+            <h1>Recebimento de Pedidos</h1>
+
+            <p class="descricao">
+                Gerencie seus recebimentos de forma
+                rápida, simples e organizada.
+            </p>
+
+
+            <div class="botoes-principais">
+
+                <!-- INICIAR NOVO RECEBIMENTO -->
+                <button
+                    type="button"
+                    class="btn btn-principal"
+                    id="btnNovoRecebimento"
+                >
+
+                    <span class="icone">
+                        ＋
+                    </span>
+
+                    <span class="texto-botao">
+
+                        <strong>
+                            Iniciar novo recebimento
+                        </strong>
+
+                        <small>
+                            Começar um novo recebimento
+                        </small>
+
+                    </span>
+
+                </button>
+
+
+                <!-- CONTINUAR RECEBIMENTO -->
+                <button
+                    type="button"
+                    class="btn btn-secundario"
+                    id="btnContinuarRecebimento"
+                    disabled
+                >
+
+                    <span
+                        class="icone"
+                        id="iconeContinuar"
+                    >
+                        🔒
+                    </span>
+
+                    <span class="texto-botao">
+
+                        <strong>
+                            Continuar recebimento
+                        </strong>
+
+                        <small id="descricaoContinuar">
+                            Nenhum recebimento em andamento
+                        </small>
+
+                    </span>
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+            Sistema de Recebimento de Pedidos
+        </footer>
+
+    </main>
+
+
+    <!-- MODAL DE CONFIRMAÇÃO -->
+
+    <div
+        class="modal-overlay"
+        id="modalConfirmacao"
+        aria-hidden="true"
+    >
+
+        <div
+            class="modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="tituloModal"
+        >
+
+            <div class="modal-icone">
+                !
+            </div>
+
+            <h2 id="tituloModal">
+                Iniciar novo recebimento?
+            </h2>
+
+            <p>
+                Existe um recebimento em andamento.
+                Se você iniciar um novo recebimento,
+                os dados atuais serão apagados.
+            </p>
+
+            <div class="modal-acoes">
+
+                <button
+                    type="button"
+                    class="btn-modal btn-cancelar"
+                    id="btnCancelarModal"
+                >
+                    Cancelar
+                </button>
+
+                <button
+                    type="button"
+                    class="btn-modal btn-confirmar"
+                    id="btnConfirmarModal"
+                >
+                    Apagar e iniciar novo
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="js/index.js"></script>
+
+</body>
+
+</html>
+

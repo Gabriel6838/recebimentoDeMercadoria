@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>Recebimentos</title>
+
+<link
+    rel="stylesheet"
+    href="css/recebimento.css"
+>
+
+
+</head>
+
+<body>
+
+<div class="pagina">
+
+
+<!-- CABEÇALHO -->
+
+<header class="cabecalho">
+
+    <div class="cabecalho-esquerda">
+
+        <button
+            type="button"
+            class="btn-voltar"
+            id="btnVoltar"
+            title="Voltar"
+        >
+            ←
+        </button>
+
+        <div class="titulo">
+
+            <div class="icone-titulo">
+                ✓
+            </div>
+
+            <div>
+
+                <h1>
+                    Recebimentos
+                </h1>
+
+                <p>
+                    Pedidos já recebidos
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <button
+        type="button"
+        class="btn-receber"
+        id="btnReceberPedido"
+    >
+        <span>+</span>
+        Receber pedido
+    </button>
+
+</header>
+
+
+<!-- CONTEÚDO -->
+
+<main class="conteudo">
+
+    <!-- PESQUISA -->
+
+    <section class="pesquisa">
+
+        <div class="campo-pesquisa">
+
+            <span class="icone-pesquisa">
+                🔎
+            </span>
+
+            <input
+                type="search"
+                id="campoPesquisa"
+                placeholder="Pesquisar cliente ou número do pedido..."
+                autocomplete="off"
+                spellcheck="false"
+            >
+
+            <button
+                type="button"
+                class="btn-limpar-pesquisa"
+                id="btnLimparPesquisa"
+                title="Limpar pesquisa"
+            >
+                ×
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- RESUMO -->
+
+    <section class="resumo">
+
+        <div class="resumo-item">
+
+            <span>
+                Total de recebimentos
+            </span>
+
+            <strong id="totalRecebimentos">
+                0
+            </strong>
+
+        </div>
+
+        <div class="resumo-item">
+
+            <span>
+                Total de pedidos
+            </span>
+
+            <strong id="totalPedidos">
+                0
+            </strong>
+
+        </div>
+
+        <div class="resumo-item">
+
+            <span>
+                Total de produtos
+            </span>
+
+            <strong id="totalProdutos">
+                0
+            </strong>
+
+        </div>
+
+    </section>
+
+
+    <!-- TIMELINE -->
+
+    <section
+        class="timeline"
+        id="timeline"
+    ></section>
+
+
+    <!-- ESTADO VAZIO -->
+
+    <section
+        class="estado-vazio"
+        id="estadoVazio"
+    >
+
+        <div class="icone-vazio">
+            📦
+        </div>
+
+        <h2 id="tituloEstadoVazio">
+            Nenhum recebimento
+        </h2>
+
+        <p id="descricaoEstadoVazio">
+            Os pedidos recebidos aparecerão aqui.
+        </p>
+
+        <button
+            type="button"
+            class="btn-vazio"
+            id="btnReceberVazio"
+        >
+            Receber primeiro pedido
+        </button>
+
+    </section>
+
+</main>
+
+
+<!-- BARRA DE EXPORTAÇÃO -->
+
+<footer class="barra-exportacao">
+
+    <button
+        type="button"
+        class="btn-exportar"
+        id="btnPDF"
+    >
+        <span>📄</span>
+        PDF
+    </button>
+
+    <button
+        type="button"
+        class="btn-exportar"
+        id="btnExcel"
+    >
+        <span>📊</span>
+        Excel
+    </button>
+
+    <button
+        type="button"
+        class="btn-exportar"
+        id="btnJSON"
+    >
+        <span>{ }</span>
+        JSON
+    </button>
+
+</footer>
+
+
+</div>
+
+<!-- MODAL EXCLUSÃO -->
+
+<div
+    class="modal-overlay"
+    id="modalOverlay"
+    aria-hidden="true"
+>
+
+
+<div
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+>
+
+    <div class="modal-icone">
+        !
+    </div>
+
+    <h2>
+        Apagar recebimento?
+    </h2>
+
+    <p>
+        Essa ação irá apagar permanentemente
+        este recebimento dos dados salvos
+        localmente.
+    </p>
+
+    <div class="modal-pedido">
+
+        <span>
+            Cliente
+        </span>
+
+        <strong id="modalCliente">
+            -
+        </strong>
+
+        <span>
+            Pedido
+        </span>
+
+        <strong id="modalPedido">
+            -
+        </strong>
+
+    </div>
+
+    <div class="modal-acoes">
+
+        <button
+            type="button"
+            class="btn-cancelar"
+            id="btnCancelarExclusao"
+        >
+            Cancelar
+        </button>
+
+        <button
+            type="button"
+            class="btn-excluir"
+            id="btnConfirmarExclusao"
+        >
+            Apagar recebimento
+        </button>
+
+    </div>
+
+</div>
+
+
+</div>
+
+<!-- FEEDBACK -->
+
+<div
+    class="feedback"
+    id="feedback"
+></div>
+
+<!-- ==================================================
+     BIBLIOTECA jsPDF
+     DEVE VIR ANTES DO exportaçoes.js
+================================================== -->
+
+<script
+    src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"
+></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+<!-- ==================================================
+     SISTEMA
+================================================== -->
+
+<script src="js/recebimento.js"></script>
+
+<script src="js/exportaçoes.js"></script>
+
+</body>
+
+</html>

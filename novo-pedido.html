@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Receber Pedido</title>
+
+    <link
+        rel="stylesheet"
+        href="css/novo-pedido.css"
+    >
+
+</head>
+
+<!-- MODAL PEDIDO JÁ RECEBIDO -->
+
+<div
+    class="modal-overlay"
+    id="modalPedidoDuplicado"
+    aria-hidden="true"
+>
+
+
+<div
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+>
+
+    <div class="modal-icone">
+        !
+    </div>
+
+    <h2>
+        Pedido já recebido
+    </h2>
+
+    <p>
+        Já existe um recebimento salvo com
+        este número de pedido.
+    </p>
+
+    <div class="modal-pedido">
+
+        <span>
+            Cliente
+        </span>
+
+        <strong id="duplicadoCliente">
+            -
+        </strong>
+
+        <span>
+            Pedido
+        </span>
+
+        <strong id="duplicadoNumero">
+            -
+        </strong>
+
+    </div>
+
+    <p>
+        Deseja atualizar o pedido já recebido?
+    </p>
+
+    <div class="modal-acoes">
+
+        <button
+            type="button"
+            class="btn-cancelar"
+            id="btnNaoAtualizar"
+        >
+            Não
+        </button>
+
+        <button
+            type="button"
+            class="btn-confirmar"
+            id="btnAtualizarPedido"
+        >
+            Atualizar pedido
+        </button>
+
+    </div>
+
+</div>
+
+</div>
+
+
+<body>
+
+<main class="pagina">
+
+    <!-- CABEÇALHO -->
+
+    <header class="cabecalho">
+
+        <button
+            type="button"
+            class="btn-voltar"
+            id="btnVoltar"
+        >
+            ←
+        </button>
+
+        <div class="titulo">
+
+            <div class="icone">
+                ✓
+            </div>
+
+            <div>
+
+                <h1>
+                    Receber pedido
+                </h1>
+
+                <p>
+                    Nova conferência
+                </p>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <section class="conteudo">
+
+
+        <!-- =================================
+             ETAPA 1
+             CLIENTE + PEDIDO
+        ================================== -->
+
+        <section
+            class="etapa ativa"
+            id="etapa1"
+        >
+
+            <div class="cabecalho-etapa">
+
+                <div class="numero">
+                    01
+                </div>
+
+                <div class="informacoes-etapa">
+
+                    <h2>
+                        Cliente e pedido
+                    </h2>
+
+                    <p id="resumoEtapa1">
+                        Informe o cliente e o pedido.
+                    </p>
+
+                </div>
+
+                <span
+                    class="status"
+                    id="status1"
+                >
+                    Em andamento
+                </span>
+
+            </div>
+
+
+            <div class="conteudo-etapa">
+
+                <!-- CLIENTE -->
+
+                <div class="campo">
+
+                    <label for="cliente">
+                        Nome do cliente
+                    </label>
+
+                    <input
+                        type="text"
+                        id="cliente"
+                        placeholder="Digite o nome do cliente"
+                        autocomplete="off"
+                        autocapitalize="characters"
+                    >
+
+                </div>
+
+
+                <!-- PEDIDO -->
+
+                <div class="campo">
+
+                    <label for="numeroPedido">
+                        Número do pedido
+                    </label>
+
+                    <div class="grupo-input">
+
+                        <input
+                            type="text"
+                            id="numeroPedido"
+                            placeholder="Leia o QR Code"
+                            inputmode="numeric"
+                            autocomplete="off"
+                        >
+
+                        <button
+                            type="button"
+                            class="btn-leitor"
+                            id="btnLerPedido"
+                        >
+                            ▣ Ler QR Code
+                        </button>
+
+                    </div>
+
+                    <small>
+                        Utilize o leitor dedicado de QR Code.
+                    </small>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="btn-continuar"
+                    id="btnEtapa1"
+                >
+                    Continuar →
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             ETAPA 2
+             PRODUTOS
+        ================================== -->
+
+        <section
+            class="etapa bloqueada"
+            id="etapa2"
+        >
+
+            <div class="cabecalho-etapa">
+
+                <div class="numero">
+                    02
+                </div>
+
+                <div class="informacoes-etapa">
+
+                    <h2>
+                        Produtos
+                    </h2>
+
+                    <p id="resumoEtapa2">
+                        Aguardando cliente e pedido.
+                    </p>
+
+                </div>
+
+                <span
+                    class="status"
+                    id="status2"
+                >
+                    Bloqueada
+                </span>
+
+            </div>
+
+
+            <div class="conteudo-etapa">
+
+
+                <!-- CÓDIGO DE BARRAS -->
+
+                <div class="campo">
+
+                    <label for="codigoBarras">
+                        Código de barras
+                    </label>
+
+                    <div class="grupo-input">
+
+                        <input
+                            type="text"
+                            id="codigoBarras"
+                            placeholder="Leia o código de barras"
+                            inputmode="numeric"
+                            autocomplete="off"
+                        >
+
+                        <button
+                            type="button"
+                            class="btn-leitor"
+                            id="btnLerBarras"
+                        >
+                            ▣ Ler código
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SEPARADOR -->
+
+                <div class="separador">
+
+                    <span>
+                        ou informe o código reduzido
+                    </span>
+
+                </div>
+
+
+                <!-- CÓDIGO REDUZIDO -->
+
+                <div class="campo">
+
+                    <label for="codigoReduzido">
+                        Código reduzido
+                    </label>
+
+                    <div class="grupo-input">
+
+                        <input
+                            type="text"
+                            id="codigoReduzido"
+                            placeholder="Digite o código reduzido"
+                            inputmode="numeric"
+                            autocomplete="off"
+                        >
+
+                        <button
+                            type="button"
+                            class="btn-adicionar"
+                            id="btnAdicionarProduto"
+                        >
+                            + Adicionar
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PRODUTOS -->
+
+                <div class="produtos">
+
+                    <div class="produtos-topo">
+
+                        <div>
+
+                            <strong>
+                                Produtos adicionados
+                            </strong>
+
+                            <span>
+                                Confira os itens.
+                            </span>
+
+                        </div>
+
+                        <b id="contadorProdutos">
+                            0 itens
+                        </b>
+
+                    </div>
+
+
+                    <div
+                        class="lista-produtos"
+                        id="listaProdutos"
+                    >
+
+                        <div
+                            class="lista-vazia"
+                            id="listaVazia"
+                        >
+
+                            <span class="icone-vazio">
+                                📦
+                            </span>
+
+                            <strong>
+                                Nenhum produto adicionado
+                            </strong>
+
+                            <span>
+                                Leia um código ou informe
+                                o código reduzido.
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="btn-continuar"
+                    id="btnEtapa2"
+                >
+                    Concluir produtos →
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             ETAPA 3
+             RESUMO
+        ================================== -->
+
+        <section
+            class="resumo-final bloqueado"
+            id="resumoFinal"
+        >
+
+            <div class="resumo-titulo">
+
+                <div class="check">
+                    ✓
+                </div>
+
+                <div>
+
+                    <h2>
+                        Recebimento pronto
+                    </h2>
+
+                    <p>
+                        Confira os dados antes de salvar.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="resumo-grid">
+
+                <div>
+
+                    <span>
+                        Cliente
+                    </span>
+
+                    <strong id="resumoCliente">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Pedido
+                    </span>
+
+                    <strong id="resumoPedido">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Produtos
+                    </span>
+
+                    <strong id="resumoQuantidade">
+                        0
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="btn-finalizar"
+                id="btnFinalizar"
+            >
+                ✓ Finalizar recebimento
+            </button>
+
+        </section>
+
+    </section>
+
+
+
+    <!-- =================================
+         MODAL DE CONFIRMAÇÃO
+    ================================== -->
+
+    <div
+        class="modal-overlay"
+        id="modal"
+    >
+
+        <div class="modal">
+
+            <div class="modal-icone">
+                ✓
+            </div>
+
+            <h2>
+                Finalizar recebimento?
+            </h2>
+
+            <p>
+                O pedido será salvo e aparecerá
+                na Timeline.
+            </p>
+
+
+            <div class="modal-dados">
+
+                <div>
+
+                    <span>
+                        Cliente
+                    </span>
+
+                    <strong id="modalCliente">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Pedido
+                    </span>
+
+                    <strong id="modalPedido">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Produtos
+                    </span>
+
+                    <strong id="modalProdutos">
+                        0
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-acoes">
+
+                <button
+                    type="button"
+                    class="btn-cancelar"
+                    id="btnCancelar"
+                >
+                    Cancelar
+                </button>
+
+                <button
+                    type="button"
+                    class="btn-confirmar"
+                    id="btnConfirmar"
+                >
+                    Finalizar
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FEEDBACK -->
+
+    <div
+        class="feedback"
+        id="feedback"
+    ></div>
+
+</main>
+<script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+<script src="js/leitores.js"></script>
+<script src="js/catalogo.js"></script>
+<script src="js/novo-pedido.js"></script>
+
+</body>
+
+</html>
+
